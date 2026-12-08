@@ -1,0 +1,8 @@
+import re
+import email.utils
+n = int(input())
+for i in range(n):
+    s = input()
+    name, addr = email.utils.parseaddr(s)
+    if re.fullmatch(r'[a-zA-Z][a-zA-Z0-9._-]*@[a-zA-Z]+\.[a-zA-Z]{1,3}', addr):
+        print(email.utils.formataddr((name, addr)))
